@@ -92,7 +92,7 @@ final class DrupalKernel implements ForeignKernelInterface
         return 'drupal';
     }
 
-    public function getMode(): KernelMode
+    public function getMode(): string
     {
         return KernelMode::InProcess;
     }

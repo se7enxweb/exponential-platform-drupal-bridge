@@ -38,7 +38,7 @@ final class DrupalAddStepsTest extends TestCase
             private array $calls;
             public function __construct(array &$calls)
             {
-                $this->calls = $calls;
+                $this->calls = &$calls;
             }
 
             public function run(string $projectDir, array $arguments): void
@@ -47,7 +47,7 @@ final class DrupalAddStepsTest extends TestCase
             }
         };
         $decision = (new CompatibilityChecker(['drupal-session' => true]))->decide($line, 'drupal', $version);
-        $context = new AddContext('portal', 'drupal', $version, $line, $decision, $this->project, 'www.example.com', 'mysql', ['kernel' => 'drupal', 'mode' => $decision->mode->value, 'public_base_url' => '/portal'], ['pool-user' => 'example']);
+        $context = new AddContext('portal', 'drupal', $version, $line, $decision, $this->project, 'www.example.com', 'mysql', ['kernel' => 'drupal', 'mode' => $decision->mode, 'public_base_url' => '/portal'], ['pool-user' => 'example']);
         $steps = (new DrupalAddSteps($composer))->steps($context);
         self::assertTrue((new StepRunner())->run($steps)->ok);
 
@@ -57,7 +57,7 @@ final class DrupalAddStepsTest extends TestCase
     public function testDrupal11OnFiveIsInProcessInThePlatformProject(): void
     {
         [$steps, $context] = $this->run_('5.x', '11');
-        self::assertSame('in-process', $context->decision->mode->value);
+        self::assertSame('in-process', $context->decision->mode);
         self::assertSame(['composer', 'settings'], array_map(static fn ($s) => $s->name, $steps));
         self::assertSame(['config', 'extra.drupal-scaffold.locations.web-root', 'drupal/portal/web'], $this->calls[0], 'Drupal never scaffolds into the platform\'s public/');
         self::assertSame(['require', 'drupal/core:^11.0', 'drupal/core-composer-scaffold:^11.0', '--no-scripts'], $this->calls[2]);
@@ -67,7 +67,7 @@ final class DrupalAddStepsTest extends TestCase
     public function testDrupal10IsProxiedInItsOwnProject(): void
     {
         [$steps, $context] = $this->run_('5.x', '10');
-        self::assertSame('proxy', $context->decision->mode->value);
+        self::assertSame('proxy', $context->decision->mode);
         self::assertSame(['project', 'proxy', 'settings'], array_map(static fn ($s) => $s->name, $steps));
         self::assertSame('create-project', $this->calls[0][0]);
         self::assertFileExists($this->project . '/drupal/portal/web/modules/custom/exp_mkb_companion/exp_mkb_companion.services.yml');
@@ -77,7 +77,7 @@ final class DrupalAddStepsTest extends TestCase
     public function testDrupal11OnSixIsProxied(): void
     {
         [, $context] = $this->run_('6.x', '11');
-        self::assertSame('proxy', $context->decision->mode->value);
+        self::assertSame('proxy', $context->decision->mode);
     }
 
     public function testSettingsIncludeHasNoSecretAndReadsTheEnvironment(): void
