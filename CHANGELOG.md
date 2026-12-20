@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (4.x)
+## Unreleased (2.x)
 
-Nothing is released yet. The first release of this branch will be `4.0.0.0`; for DXP 4.6, where Drupal is proxy-only, made from `5.x` with `tools/downgrade/rector.php`.
+Nothing is released yet. The first release of this branch will be `2.0.0.0`; for DXP 2.5 (Synergy 3.4, PHP 7.4+, no Flex), where Drupal is proxy-only; same code as `4.x`.
 
 - Added: In-process Drupal kernel, always inside the session switch and the state guard.
 - Added: Kernel factory and step provider registered with the Multi-Kernel Bridge.
