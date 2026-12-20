@@ -22,6 +22,8 @@ final class ExponentialDrupalBridgeBundle extends Bundle
         $container->register(DrupalAddSteps::class)
             ->setArguments([new Reference(ComposerRunnerInterface::class)])
             ->addTag(ExponentialMultiKernelExtension::ADD_STEP_TAG);
+        $container->register(\Exponential\MultiKernel\Drupal\Run\DrupalRunProvider::class)
+            ->addTag(ExponentialMultiKernelExtension::RUN_TAG);
     }
 
     public function getPath(): string

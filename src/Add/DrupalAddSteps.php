@@ -103,6 +103,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
                 [$base, $secrets, sys_get_temp_dir()],
                 ['EXP_MKB_INSTANCE' => $name, 'EXP_MKB_KEYS_FILE' => $keysFile, 'EXP_MKB_USERS' => 'platform-master', $env . '_HASH_SALT_FILE' => $saltFile],
             );
+            $context->instance['options'] += array_filter(['pool_user' => $user, 'pool_php' => $context->option('pool-php')]);
             $context->instance['transport'] = ['type' => 'fastcgi', 'address' => 'unix://' . $socket, 'script_filename' => $web . '/index.php', 'script_name' => '/index.php'];
             $context->instance['identity'] = ['mode' => 'assertion', 'keys' => '%env(json:file:' . $env . '_KEYS_FILE)%'];
             $module = \dirname(__DIR__, 2) . '/companion/exp_mkb_companion';
