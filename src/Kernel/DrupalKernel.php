@@ -23,24 +23,62 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class DrupalKernel implements ForeignKernelInterface
 {
-    public const array PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'REMEMBERME', 'is_logged_in'];
+    /**
+     * @readonly
+     */
+    private string $name;
+    /**
+     * @var string
+     * @readonly
+     */
+    private string $appRoot;
+    /**
+     * @var object
+     * @readonly
+     */
+    private object $autoloader;
+    /**
+     * @readonly
+     */
+    private NativeSessionSwitch $sessions;
+    /**
+     * @readonly
+     */
+    private ?string $mount = null;
+    /**
+     * @readonly
+     */
+    private string $environment = 'prod';
+    /**
+     * @var mixed[]
+     */
+    public const PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'REMEMBERME', 'is_logged_in'];
 
     /** @var \Drupal\Core\DrupalKernelInterface|null */
     private ?object $kernel = null;
-    private readonly StateGuard $guard;
+    /**
+     * @readonly
+     */
+    private StateGuard $guard;
 
     /**
      * @param string $appRoot   the Drupal web root (holds index.php and core/)
      * @param object $autoloader the Composer class loader of the project Drupal lives in
      */
     public function __construct(
-        private readonly string $name,
-        private readonly string $appRoot,
-        private readonly object $autoloader,
-        private readonly NativeSessionSwitch $sessions,
-        private readonly ?string $mount = null,
-        private readonly string $environment = 'prod',
+        string $name,
+        string $appRoot,
+        object $autoloader,
+        NativeSessionSwitch $sessions,
+        ?string $mount = null,
+        string $environment = 'prod'
     ) {
+        $this->name = $name;
+        $this->appRoot = $appRoot;
+        $this->autoloader = $autoloader;
+        $this->sessions = $sessions;
+        $this->mount = $mount;
+        $this->environment = $environment;
         $this->guard = new StateGuard($appRoot);
     }
 
@@ -59,9 +97,12 @@ final class DrupalKernel implements ForeignKernelInterface
         return KernelMode::InProcess;
     }
 
-    public function runInside(callable $callback): mixed
+    /**
+     * @return mixed
+     */
+    public function runInside(callable $callback)
     {
-        return $this->guard->run(fn (): mixed => $this->sessions->around(function () use ($callback): mixed {
+        return $this->guard->run(fn () => $this->sessions->around(function () use ($callback) {
             $this->boot(Request::create('http://localhost/'));
 
             return $callback();
@@ -114,7 +155,7 @@ final class DrupalKernel implements ForeignKernelInterface
         $copy = $request->duplicate();
         foreach (array_keys($copy->cookies->all()) as $cookie) {
             foreach (self::PLATFORM_COOKIES as $pattern) {
-                if (str_ends_with($pattern, '*') ? str_starts_with((string) $cookie, substr($pattern, 0, -1)) : $cookie === $pattern) {
+                if (substr_compare($pattern, '*', -strlen('*')) === 0 ? strncmp((string) $cookie, substr($pattern, 0, -1), strlen(substr($pattern, 0, -1))) === 0 : $cookie === $pattern) {
                     $copy->cookies->remove((string) $cookie);
                 }
             }

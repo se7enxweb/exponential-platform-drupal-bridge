@@ -15,12 +15,21 @@ use Exponential\MultiKernel\Runtime\NativeSessionSwitch;
  */
 final class DrupalKernelFactory implements KernelFactoryInterface
 {
+    /**
+     * @var \Closure(): void|null
+     * @readonly
+     */
+    private ?\Closure $restorePlatformSessionHandler = null;
     /** @param (\Closure(): void)|null $restorePlatformSessionHandler */
-    public function __construct(private readonly ?\Closure $restorePlatformSessionHandler = null)
+    public function __construct(?\Closure $restorePlatformSessionHandler = null)
     {
+        $this->restorePlatformSessionHandler = $restorePlatformSessionHandler;
     }
 
-    public function supports(string $kernelType, KernelMode $mode, array $config): bool
+    /**
+     * @param mixed $mode
+     */
+    public function supports(string $kernelType, $mode, array $config): bool
     {
         return 'drupal' === $kernelType && KernelMode::InProcess === $mode;
     }
@@ -33,7 +42,7 @@ final class DrupalKernelFactory implements KernelFactoryInterface
         }
         $autoloader = null;
         foreach (spl_autoload_functions() as $f) {
-            if (\is_array($f) && \is_object($f[0]) && 'Composer\\Autoload\\ClassLoader' === $f[0]::class) {
+            if (\is_array($f) && \is_object($f[0]) && 'Composer\\Autoload\\ClassLoader' === get_class($f[0])) {
                 $autoloader = $f[0];
                 break;
             }

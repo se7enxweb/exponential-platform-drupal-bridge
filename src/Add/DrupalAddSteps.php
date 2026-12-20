@@ -25,10 +25,19 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 final class DrupalAddSteps implements AddStepProviderInterface
 {
-    public function __construct(
-        private readonly ComposerRunnerInterface $composer,
-        private readonly Filesystem $fs = new Filesystem(),
-    ) {
+    /**
+     * @readonly
+     */
+    private ComposerRunnerInterface $composer;
+    /**
+     * @readonly
+     */
+    private Filesystem $fs;
+    public function __construct(ComposerRunnerInterface $composer, ?Filesystem $fs = null)
+    {
+        $fs ??= new Filesystem();
+        $this->composer = $composer;
+        $this->fs = $fs;
     }
 
     public function supports(string $kernel): bool
@@ -72,7 +81,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
                     }
                 },
                 static function () use ($composer, &$snapshot): void {
-                    $snapshot?->restore($composer);
+                    ($nullsafeVariable1 = $snapshot) ? $nullsafeVariable1->restore($composer) : null;
                 },
             );
         } else {
@@ -139,7 +148,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
                 $main = $web . '/sites/default/settings.php';
                 $line = "\nif (file_exists(__DIR__ . '/settings.mkb.php')) {\n    include __DIR__ . '/settings.mkb.php';\n}\n";
                 $current = is_file($main) ? (string) file_get_contents($main) : "<?php\n";
-                if (!str_contains($current, 'settings.mkb.php')) {
+                if (strpos($current, 'settings.mkb.php') === false) {
                     $fs->dumpFile($main, $current . $line);
                 }
             },

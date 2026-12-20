@@ -15,7 +15,10 @@ use Exponential\MultiKernel\Run\RunSpec;
  */
 final class DrupalRunProvider implements RunProviderInterface
 {
-    private const array REFUSED = ['pm:download', 'dl', 'self-update', 'selfupdate', 'pm:security-php'];
+    /**
+     * @var mixed[]
+     */
+    private const REFUSED = ['pm:download', 'dl', 'self-update', 'selfupdate', 'pm:security-php'];
 
     public function supports(string $kernel): bool
     {
@@ -30,7 +33,7 @@ final class DrupalRunProvider implements RunProviderInterface
     public function refuse(array $args): ?string
     {
         foreach ($args as $a) {
-            if (str_starts_with($a, '-')) {
+            if (strncmp($a, '-', strlen('-')) === 0) {
                 continue;
             }
 
