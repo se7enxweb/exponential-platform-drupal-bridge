@@ -38,11 +38,13 @@ final class DrupalRunProviderTest extends TestCase
     public function testRealDrush(): void
     {
         $project = getenv('MKB_DRUPAL_PROJECT');
-        if (!$project) {
-            self::markTestSkipped('MKB_DRUPAL_PROJECT is not set.');
+        // drush runs on Drupal's PHP (8.3+ for Drupal 11); kernel:run uses the pool's PHP.
+        $php = getenv('MKB_DRUPAL_PHP') ?: PHP_BINARY;
+        if (!$project || (PHP_BINARY === $php && \PHP_VERSION_ID < 80300)) {
+            self::markTestSkipped('MKB_DRUPAL_PROJECT is not set, or this PHP is older than Drupal 11 needs (set MKB_DRUPAL_PHP).');
         }
         $spec = (new DrupalRunProvider())->spec(new RunContext('portal', 'drupal', ['mode' => 'proxy', 'root' => $project . '/web'], '/unused', ['status', '--field=drupal-version']));
-        $process = new Process(array_merge([PHP_BINARY], $spec->script), $spec->cwd);
+        $process = new Process(array_merge([$php], $spec->script), $spec->cwd);
         $process->run();
         self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
         self::assertMatchesRegularExpression('/^11\./', trim($process->getOutput()));
