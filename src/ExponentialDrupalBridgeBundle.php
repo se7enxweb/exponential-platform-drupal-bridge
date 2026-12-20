@@ -24,6 +24,7 @@ final class ExponentialDrupalBridgeBundle extends Bundle
             ->addTag(ExponentialMultiKernelExtension::ADD_STEP_TAG);
         $container->register(\Exponential\MultiKernel\Drupal\Run\DrupalRunProvider::class)
             ->addTag(ExponentialMultiKernelExtension::RUN_TAG);
+        $container->register(\Exponential\MultiKernel\Drupal\Remove\DrupalRemoveSteps::class)->addTag(ExponentialMultiKernelExtension::REMOVE_STEP_TAG);
     }
 
     public function getPath(): string
