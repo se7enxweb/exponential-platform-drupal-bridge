@@ -10,3 +10,7 @@ Nothing is released yet. The first release of this branch will be `2.0.0.0`; for
   proxied Drupal 10 and 11 (own Composer project, companion module, PHP-FPM pool, signing key file),
   and a settings include without secrets.
 - Added: Companion module `exp_mkb_companion` with an authentication provider for the signed identity.
+- Updated: Requires the drupal profile package
+  (`se7enxweb/exponential-platform-multi-kernel-profile-drupal`), whose version lifecycle kernel:add
+  follows; it conflicts with drupal/core 12.0 and later, so an update cannot move the core past the
+  versions decision 11 covers.
