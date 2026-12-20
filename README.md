@@ -3,7 +3,8 @@
 `se7enxweb/exponential-platform-drupal-bridge` adds Drupal 10 and 11 to the Exponential Platform
 Multi-Kernel Bridge (MKB, `se7enxweb/exponential-platform-multi-kernel-bundle`).
 
-> **Status: private, in development.** Not on Packagist and not released.
+> **Status: private, in development.** Not on Packagist and not released. This is branch `5.x`:
+> Exponential Platform DXP 5.x (Synergy 7.4, PHP 8.3+); branch `6.x` targets DXP 6.x.
 
 This package never requires Drupal.
 
