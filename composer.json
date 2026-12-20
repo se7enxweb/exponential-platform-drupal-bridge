@@ -22,12 +22,16 @@
     "require": {
         "php": ">=8.0",
         "se7enxweb/exponential-platform-multi-kernel-bundle": "^3.0@dev",
+        "se7enxweb/exponential-platform-multi-kernel-profile-drupal": "^1.0@dev",
         "symfony/dependency-injection": "^5.4",
         "symfony/http-foundation": "^5.4",
         "symfony/http-kernel": "^5.4"
     },
     "require-dev": {
         "phpunit/phpunit": "^9.6"
+    },
+    "conflict": {
+        "drupal/core": ">=12.0"
     },
     "suggest": {
         "drupal/core": "Drupal itself, installed by exponential:kernel:add drupal in its own Composer project (never required by this package)"
@@ -36,6 +40,10 @@
         "mkb-bundle": {
             "type": "vcs",
             "url": "https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle"
+        },
+        "mkb-profile-drupal": {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-drupal"
         }
     },
     "autoload": {
