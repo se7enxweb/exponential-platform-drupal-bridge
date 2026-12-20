@@ -1,0 +1,5 @@
+name: 'Exponential Multi-Kernel companion'
+type: module
+description: 'Applies the identity the Exponential platform signed for this request (proxy mode). Installed by exponential:kernel:add; do not edit.'
+core_version_requirement: ^10 || ^11
+package: Exponential

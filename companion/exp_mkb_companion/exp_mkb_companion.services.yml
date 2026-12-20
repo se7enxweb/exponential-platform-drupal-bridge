@@ -1,0 +1,6 @@
+services:
+  exp_mkb_companion.authentication:
+    class: Drupal\exp_mkb_companion\Authentication\AssertionAuthenticationProvider
+    arguments: ['@entity_type.manager', '@keyvalue', '@keyvalue.expirable', '@logger.factory']
+    tags:
+      - { name: authentication_provider, provider_id: exp_mkb_assertion, priority: 200, global: true }
