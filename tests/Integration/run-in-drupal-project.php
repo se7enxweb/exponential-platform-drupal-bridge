@@ -52,20 +52,20 @@ $check('Drupal /user/login through the bridge', 200 === $response->getStatusCode
 
 $written = $kernel->runInside(static function (): array {
     $request = Request::create('http://wp0.local/');
-    $session = \Drupal::service('session');
+    $session = Drupal::service('session');
     $request->setSession($session);
-    \Drupal::requestStack()->push($request);
+    Drupal::requestStack()->push($request);
     $session->set('mkb_bridge', 'drupal-data');
     $session->save();
-    \Drupal::requestStack()->pop();
+    Drupal::requestStack()->pop();
     $id = $session->getId();
     try {
-        $stored = (int) \Drupal::database()->query('SELECT COUNT(*) FROM {sessions} WHERE sid = :sid', [':sid' => Drupal\Component\Utility\Crypt::hashBase64($id)])->fetchField();
-    } catch (\Throwable) {
+        $stored = (int) Drupal::database()->query('SELECT COUNT(*) FROM {sessions} WHERE sid = :sid', [':sid' => Drupal\Component\Utility\Crypt::hashBase64($id)])->fetchField();
+    } catch (Throwable) {
         $stored = 0;
     }
 
-    return [$id, $stored, \Drupal::VERSION];
+    return [$id, $stored, Drupal::VERSION];
 });
 $check('Drupal ' . $written[2] . ' stored its own session through the bridge', 1 === $written[1] && $written[0] !== $platformId, $written[0]);
 $check('platform session open, same name and id', \PHP_SESSION_ACTIVE === session_status() && 'eZSESSID' === session_name() && $platformId === session_id());
