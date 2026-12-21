@@ -33,6 +33,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
      * @readonly
      */
     private Filesystem $fs;
+
     public function __construct(ComposerRunnerInterface $composer, ?Filesystem $fs = null)
     {
         $fs ??= new Filesystem();
@@ -150,7 +151,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
                 $main = $web . '/sites/default/settings.php';
                 $line = "\nif (file_exists(__DIR__ . '/settings.mkb.php')) {\n    include __DIR__ . '/settings.mkb.php';\n}\n";
                 $current = is_file($main) ? (string) file_get_contents($main) : "<?php\n";
-                if (strpos($current, 'settings.mkb.php') === false) {
+                if (false === strpos($current, 'settings.mkb.php')) {
                     $fs->dumpFile($main, $current . $line);
                 }
             },

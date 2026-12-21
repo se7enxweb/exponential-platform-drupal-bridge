@@ -17,9 +17,11 @@ final class DrupalKernelFactory implements KernelFactoryInterface
 {
     /**
      * @var \Closure(): void|null
+     *
      * @readonly
      */
     private ?\Closure $restorePlatformSessionHandler = null;
+
     /** @param (\Closure(): void)|null $restorePlatformSessionHandler */
     public function __construct(?\Closure $restorePlatformSessionHandler = null)
     {
