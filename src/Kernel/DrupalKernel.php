@@ -129,24 +129,28 @@ final class DrupalKernel implements ForeignKernelInterface
         $foreign = self::forDrupal($request);
 
         return $this->guard->run(fn (): Response => $this->sessions->around(function () use ($foreign): Response {
-            $this->boot($foreign);
-            $response = $this->kernel->handle($foreign);
-            $this->kernel->terminate($foreign, $response);
+            $kernel = $this->boot($foreign);
+            $response = $kernel->handle($foreign);
+            $kernel->terminate($foreign, $response);
 
             return $response;
         }));
     }
 
-    private function boot(Request $request): void
+    /** @return \Drupal\Core\DrupalKernelInterface the booted kernel */
+    private function boot(Request $request): object
     {
         if (null !== $this->kernel) {
-            return;
+            return $this->kernel;
         }
         if (!is_file($this->appRoot . '/core/lib/Drupal/Core/DrupalKernel.php')) {
             throw new \RuntimeException(sprintf('"%s" is not a Drupal web root (no core/).', $this->appRoot));
         }
         $class = '\\Drupal\\Core\\DrupalKernel';
-        $this->kernel = $class::createFromRequest($request, $this->autoloader, $this->environment, true, $this->appRoot);
+        $kernel = $class::createFromRequest($request, $this->autoloader, $this->environment, true, $this->appRoot);
+        $this->kernel = $kernel;
+
+        return $kernel;
     }
 
     /** A copy without the platform's session and login cookies (decision 51). */
