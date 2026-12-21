@@ -4,3 +4,8 @@ services:
     arguments: ['@entity_type.manager', '@keyvalue', '@keyvalue.expirable', '@logger.factory']
     tags:
       - { name: authentication_provider, provider_id: exp_mkb_assertion, priority: 200, global: true }
+  exp_mkb_companion.page_cache_request_policy:
+    class: Drupal\exp_mkb_companion\PageCache\DenyAssertedRequests
+    public: false
+    tags:
+      - { name: page_cache_request_policy }
