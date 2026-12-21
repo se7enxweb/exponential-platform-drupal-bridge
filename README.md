@@ -52,7 +52,7 @@ MKB_PROJECT=... MKB_BUNDLE=... MKB_BRIDGE=$PWD REDIRECT_STATUS=1 \
   SCRIPT_FILENAME=$PWD/tests/Integration/run-in-drupal-project.php php-cgi
 ```
 
-CI needs the repository secret `MKB_BUNDLE_TOKEN` (read access to the private bundle).
+CI checks out the bundle and the profile from their public GitHub repositories.
 
 ## Code quality
 
