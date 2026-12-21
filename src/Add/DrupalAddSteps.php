@@ -70,13 +70,14 @@ final class DrupalAddSteps implements AddStepProviderInterface
                 sprintf('composer require drupal/core:%s drupal/core-composer-scaffold:%s --no-scripts, web root scaffolded to %s', $constraint, $constraint, $relativeWeb),
                 ['packages' => ['drupal/core:' . $constraint, 'drupal/core-composer-scaffold:' . $constraint], 'web_root' => $relativeWeb],
                 static function () use ($composer, $project, $constraint, $relativeWeb, &$snapshot): void {
-                    $snapshot = ComposerSnapshot::take($project);
+                    $taken = ComposerSnapshot::take($project);
+                    $snapshot = $taken;
                     try {
                         $composer->run($project, ['config', 'extra.drupal-scaffold.locations.web-root', $relativeWeb]);
                         $composer->run($project, ['config', 'allow-plugins.drupal/core-composer-scaffold', 'true']);
                         $composer->run($project, ['require', 'drupal/core:' . $constraint, 'drupal/core-composer-scaffold:' . $constraint, '--no-scripts']);
                     } catch (\Throwable $e) {
-                        $snapshot->restore($composer);
+                        $taken->restore($composer);
                         throw $e;
                     }
                 },
