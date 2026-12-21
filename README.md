@@ -5,7 +5,8 @@ Drupal inside Exponential Platform: Drupal 11 and 12, in-process on DXP 5.x or p
 `se7enxweb/exponential-platform-drupal-bridge` adds Drupal 10, 11 and 12 to the Exponential Platform
 Multi-Kernel Bridge (MKB, `se7enxweb/exponential-platform-multi-kernel-bundle`).
 
-> **Status:** on Packagist as the development version `4.x-dev`; tagged releases follow. Branch `4.x`: DXP 4.6
+> **Status:** released as `1.2.0.0` (2026-12-21; later fixes count the last position, `1.2.0.1`); the
+> branch head is on Packagist as `4.x-dev`. Branch `4.x`: DXP 4.6
 > (Synergy 5.4, PHP 7.4 to 8.5), where Drupal 10, 11 and 12 are proxy-only.
 
 Install guide: [`docs/install.md`](docs/install.md). Upgrade notes: [`UPGRADE.md`](UPGRADE.md).
