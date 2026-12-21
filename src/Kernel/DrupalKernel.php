@@ -50,7 +50,7 @@ final class DrupalKernel implements ForeignKernelInterface
     /**
      * @var mixed[]
      */
-    public const PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'REMEMBERME', 'is_logged_in'];
+    public const PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'IBX_SESSION_ID*', 'REMEMBERME', 'is_logged_in'];
 
     /** @var \Drupal\Core\DrupalKernelInterface|null */
     private ?object $kernel = null;
