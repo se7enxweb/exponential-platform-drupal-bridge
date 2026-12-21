@@ -65,7 +65,44 @@ final class AssertionAuthenticationProvider implements AuthenticationProviderInt
             return null;
         }
 
-        return $this->linkedAccount((string) $claims['sub'], isset($claims['login']) ? (string) $claims['login'] : null);
+        $account = $this->linkedAccount((string) $claims['sub'], isset($claims['login']) ? (string) $claims['login'] : null);
+        if ($account instanceof \Drupal\user\UserInterface) {
+            self::applyRoles($account, (array) ($claims['roles'] ?? []));
+        }
+
+        return $account;
+    }
+
+    /**
+     * MKB-R14, R17: the roles the platform asserted (the instance's role map) that are Drupal role
+     * ids become the user's roles; unknown roles are ignored, and with none known the user is left
+     * as it is. EXP_MKB_APPLY_ROLES=0 turns this off.
+     *
+     * @param list<mixed> $roles
+     */
+    public static function applyRoles(\Drupal\user\UserInterface $account, array $roles): void
+    {
+        if ('0' === (string) getenv('EXP_MKB_APPLY_ROLES') || [] === $roles) {
+            return;
+        }
+        $known = array_keys(\Drupal\user\Entity\Role::loadMultiple());
+        $want = array_values(array_diff(array_intersect(array_map('strval', $roles), $known), ['anonymous', 'authenticated']));
+        if ([] === $want) {
+            return;
+        }
+        sort($want);
+        $have = $account->getRoles(true);
+        sort($have);
+        if ($have === $want) {
+            return;
+        }
+        foreach ($have as $role) {
+            $account->removeRole($role);
+        }
+        foreach ($want as $role) {
+            $account->addRole($role);
+        }
+        $account->save();
     }
 
     private function linkedAccount(string $sub, ?string $login): ?AccountInterface
