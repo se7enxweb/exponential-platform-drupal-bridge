@@ -55,6 +55,7 @@ final class DrupalAddSteps implements AddStepProviderInterface
 
         if (!$context->isProxy()) {
             $relativeWeb = 'drupal/' . $name . '/web';
+            /** @var ComposerSnapshot|null $snapshot set by the apply step, read by its rollback */
             $snapshot = null;
             $steps[] = new AddStep(
                 'composer',
