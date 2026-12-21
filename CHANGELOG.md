@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (6.x)
+## 1.4.0.0 (2026-12-21)
 
-The first tagged release of this branch will be `6.0.0.0`.
+The first release of this branch.
 
 - Updated: Drupal 12 supported (decision 11 widened on 2026-12-21): the core conflict moves to 13.0.
 - Added: In-process Drupal kernel, always inside the session switch and the state guard.
