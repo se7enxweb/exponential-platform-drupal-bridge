@@ -6,6 +6,8 @@ Multi-Kernel Bridge (MKB, `se7enxweb/exponential-platform-multi-kernel-bundle`).
 > **Status: private, in development.** Not on Packagist and not released. Branch `4.x`: DXP 4.6
 > (Synergy 5.4, PHP 7.4 to 8.5), where Drupal 10 and 11 are proxy-only.
 
+Install guide: [`docs/install.md`](docs/install.md). Upgrade notes: [`UPGRADE.md`](UPGRADE.md).
+
 This package never requires Drupal.
 
 ## Modes
@@ -51,6 +53,11 @@ MKB_PROJECT=... MKB_BUNDLE=... MKB_BRIDGE=$PWD REDIRECT_STATUS=1 \
 ```
 
 CI needs the repository secret `MKB_BUNDLE_TOKEN` (read access to the private bundle).
+
+## Code quality
+
+PHPStan level 8 (`phpstan.neon.dist`) and the Symfony coding standard
+(`.php-cs-fixer.dist.php`), both in CI next to the tests.
 
 ## License
 
