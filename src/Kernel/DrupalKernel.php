@@ -23,7 +23,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class DrupalKernel implements ForeignKernelInterface
 {
-    public const array PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'REMEMBERME', 'is_logged_in'];
+    public const array PLATFORM_COOKIES = ['PHPSESSID', 'eZSESSID*', 'IBX_SESSION_ID*', 'REMEMBERME', 'is_logged_in'];
 
     /** @var \Drupal\Core\DrupalKernelInterface|null */
     private ?object $kernel = null;
