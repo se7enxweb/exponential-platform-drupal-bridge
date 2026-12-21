@@ -25,7 +25,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class AssertionAuthenticationProvider implements AuthenticationProviderInterface
 {
-    public const string HEADER = 'X-Exp-Kernel-Identity';
+    public const HEADER = 'X-Exp-Kernel-Identity';
 
     public function __construct(
         private readonly EntityTypeManagerInterface $entities,
