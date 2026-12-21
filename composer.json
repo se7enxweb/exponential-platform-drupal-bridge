@@ -1,6 +1,6 @@
 {
     "name": "se7enxweb/exponential-platform-drupal-bridge",
-    "description": "Drupal 10 and 11 for the Exponential Platform Multi-Kernel Bridge (MKB): in-process where it fits, proxied with a signed identity otherwise.",
+    "description": "Drupal 10, 11 and 12 for the Exponential Platform Multi-Kernel Bridge (MKB): in-process where it fits, proxied with a signed identity otherwise.",
     "type": "symfony-bundle",
     "license": "GPL-2.0-or-later",
     "homepage": "https://github.com/se7enxweb/exponential-platform-drupal-bridge",
@@ -37,7 +37,7 @@
         "se7enxweb/synergy": "~3.4.62"
     },
     "conflict": {
-        "drupal/core": ">=12.0"
+        "drupal/core": ">=13.0"
     },
     "suggest": {
         "drupal/core": "Drupal itself, installed by exponential:kernel:add drupal in its own Composer project (never required by this package)"
