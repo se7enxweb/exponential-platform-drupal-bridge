@@ -1,0 +1,32 @@
+# Installing the Drupal bridge
+
+> Private and unreleased: install from the private GitHub repositories with a read-only token until
+> the first release. The bundle's `docs/install.md` covers the repositories and the token.
+
+```bash
+composer require se7enxweb/exponential-platform-multi-kernel-bundle:^6.0
+composer require se7enxweb/exponential-platform-drupal-bridge:^6.0   # also its profile
+bin/console exponential:kernel:doctor
+```
+
+The bridge's major follows the bundle's (one per platform line). It requires its profile package,
+`se7enxweb/exponential-platform-multi-kernel-profile-drupal`, whose version lifecycle
+`kernel:add` follows, and never Drupal itself: `kernel:add` installs Drupal for the site that asks.
+
+```bash
+bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --dry-run
+bin/console exponential:kernel:add drupal --kernel-version=11 --name=portal --host=portal.example.com --yes
+```
+
+The plan names the environment variables to set (database credentials, signing key file); no
+secret is written into the configuration. `bin/console exponential:kernel:add --help` lists the
+options; bridge settings go through `--set key=value`.
+
+## Removing an instance
+
+```bash
+bin/console exponential:kernel:remove <name> --yes                                  # registration only
+bin/console exponential:kernel:remove <name> --purge --yes --confirm-name=<name>     # data too, backed up first
+```
+
+The tables of the database `EXP_MKB_<NAME>_DB_URL` names are dumped into the backup, then dropped, never the platform's own. A web root outside the project loses `settings.mkb.php`, and the companion module once its database is purged too.
