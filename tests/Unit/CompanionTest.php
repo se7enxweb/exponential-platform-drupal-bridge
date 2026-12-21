@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Exponential\MultiKernel\Drupal\Tests\Unit;
 
+use Drupal\exp_mkb_companion\Authentication\AssertionCheck;
 use Exponential\MultiKernel\Identity\AssertionSigner;
 use Exponential\MultiKernel\Identity\Identity;
 use Exponential\MultiKernel\Identity\KeyRing;
-use Drupal\exp_mkb_companion\Authentication\AssertionCheck;
 use PHPUnit\Framework\TestCase;
 
 /** The standalone verifier inside the Drupal companion module accepts what the bundle signs, and nothing else. */
