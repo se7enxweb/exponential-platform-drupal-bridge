@@ -34,7 +34,7 @@ final class DrupalAddStepsTest extends TestCase
     private function run_(string $line, string $version): array
     {
         $calls = &$this->calls;
-        $composer = new class ($calls) implements ComposerRunnerInterface {
+        $composer = new class($calls) implements ComposerRunnerInterface {
             public function __construct(private array &$calls)
             {
             }

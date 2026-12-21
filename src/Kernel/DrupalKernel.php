@@ -30,7 +30,7 @@ final class DrupalKernel implements ForeignKernelInterface
     private readonly StateGuard $guard;
 
     /**
-     * @param string $appRoot   the Drupal web root (holds index.php and core/)
+     * @param string $appRoot    the Drupal web root (holds index.php and core/)
      * @param object $autoloader the Composer class loader of the project Drupal lives in
      */
     public function __construct(
