@@ -43,7 +43,7 @@ final class DrupalKernelFactory implements KernelFactoryInterface
             throw new \LogicException(sprintf('Drupal instance "%s" needs "root": the Drupal web root.', $name));
         }
         $autoloader = null;
-        foreach (spl_autoload_functions() as $f) {
+        foreach (spl_autoload_functions() ?: [] as $f) {
             if (\is_array($f) && \is_object($f[0]) && 'Composer\\Autoload\\ClassLoader' === get_class($f[0])) {
                 $autoloader = $f[0];
                 break;
