@@ -1,9 +1,11 @@
 # Exponential Platform Drupal bridge
 
+Drupal inside Exponential Platform: Drupal 11 and 12, in-process on DXP 5.x or proxied with its own PHP-FPM pool on every line from 2.5 to 6.x. Signed sign-in module, drush through exponential:kernel:run, cache tags and invalidation shared with the platform, backup-first kernel:remove.
+
 `se7enxweb/exponential-platform-drupal-bridge` adds Drupal 10, 11 and 12 to the Exponential Platform
 Multi-Kernel Bridge (MKB, `se7enxweb/exponential-platform-multi-kernel-bundle`).
 
-> **Status: private, in development.** Not on Packagist and not released.
+> **Status:** on Packagist as the development version `6.x-dev`; tagged releases follow.
 
 Install guide: [`docs/install.md`](docs/install.md). Upgrade notes: [`UPGRADE.md`](UPGRADE.md).
 
