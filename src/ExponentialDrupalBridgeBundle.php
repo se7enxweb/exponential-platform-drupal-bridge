@@ -22,9 +22,9 @@ final class ExponentialDrupalBridgeBundle extends Bundle
         $container->register(DrupalAddSteps::class)
             ->setArguments([new Reference(ComposerRunnerInterface::class)])
             ->addTag(ExponentialMultiKernelExtension::ADD_STEP_TAG);
-        $container->register(\Exponential\MultiKernel\Drupal\Run\DrupalRunProvider::class)
+        $container->register(Run\DrupalRunProvider::class)
             ->addTag(ExponentialMultiKernelExtension::RUN_TAG);
-        $container->register(\Exponential\MultiKernel\Drupal\Remove\DrupalRemoveSteps::class)->addTag(ExponentialMultiKernelExtension::REMOVE_STEP_TAG);
+        $container->register(Remove\DrupalRemoveSteps::class)->addTag(ExponentialMultiKernelExtension::REMOVE_STEP_TAG);
     }
 
     public function getPath(): string

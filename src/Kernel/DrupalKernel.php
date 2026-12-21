@@ -28,12 +28,10 @@ final class DrupalKernel implements ForeignKernelInterface
      */
     private string $name;
     /**
-     * @var string
      * @readonly
      */
     private string $appRoot;
     /**
-     * @var object
      * @readonly
      */
     private object $autoloader;
@@ -62,7 +60,7 @@ final class DrupalKernel implements ForeignKernelInterface
     private StateGuard $guard;
 
     /**
-     * @param string $appRoot   the Drupal web root (holds index.php and core/)
+     * @param string $appRoot    the Drupal web root (holds index.php and core/)
      * @param object $autoloader the Composer class loader of the project Drupal lives in
      */
     public function __construct(
@@ -159,7 +157,7 @@ final class DrupalKernel implements ForeignKernelInterface
         $copy = $request->duplicate();
         foreach (array_keys($copy->cookies->all()) as $cookie) {
             foreach (self::PLATFORM_COOKIES as $pattern) {
-                if (substr_compare($pattern, '*', -strlen('*')) === 0 ? strncmp((string) $cookie, substr($pattern, 0, -1), strlen(substr($pattern, 0, -1))) === 0 : $cookie === $pattern) {
+                if (0 === substr_compare($pattern, '*', -strlen('*')) ? 0 === strncmp((string) $cookie, substr($pattern, 0, -1), strlen(substr($pattern, 0, -1))) : $cookie === $pattern) {
                     $copy->cookies->remove((string) $cookie);
                 }
             }

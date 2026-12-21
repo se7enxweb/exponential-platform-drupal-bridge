@@ -6,3 +6,6 @@ parameters:
     tmpDir: var/phpstan
     scanFiles:
         - phpstan/drupal-stubs.php
+    ignoreErrors:
+        # Rector writes @readonly on downgraded promoted properties that keep a default value.
+        - identifier: property.readOnlyByPhpDocDefaultValue
