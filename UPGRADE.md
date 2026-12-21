@@ -5,7 +5,7 @@ The first tagged release of this branch will be `5.0.0.0`.
 ## Development builds (before the first release)
 
 - The bridge now requires its profile package (`se7enxweb/exponential-platform-multi-kernel-profile-drupal`);
-  add its repository next to the bridge's until the first release.
+  Composer installs it from Packagist with the bridge.
 - `drupal/core` 13.0 and later conflict with this branch. Drupal 12 is supported since decision 11
   was widened (2026-12-21); it needs PHP 8.5 and is proxied until its session gate is proven.
 - `exponential:kernel:remove --purge` takes the bridge's data too (see `docs/install.md`).
