@@ -1,6 +1,6 @@
 # Exponential Platform Drupal bridge
 
-`se7enxweb/exponential-platform-drupal-bridge` adds Drupal 10 and 11 to the Exponential Platform
+`se7enxweb/exponential-platform-drupal-bridge` adds Drupal 10, 11 and 12 to the Exponential Platform
 Multi-Kernel Bridge (MKB, `se7enxweb/exponential-platform-multi-kernel-bundle`).
 
 > **Status: private, in development.** Not on Packagist and not released.

@@ -4,6 +4,7 @@
 
 Nothing is released yet. The first release of this branch will be `6.0.0.0`.
 
+- Updated: Drupal 12 supported (decision 11 widened on 2026-12-21): the core conflict moves to 13.0.
 - Added: In-process Drupal kernel, always inside the session switch and the state guard.
 - Added: Kernel factory and step provider registered with the Multi-Kernel Bridge.
 - Added: kernel:add steps for in-process Drupal 11 on 5.x (scaffold outside public/) and for
