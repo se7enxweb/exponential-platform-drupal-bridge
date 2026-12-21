@@ -2,7 +2,7 @@
 
 ## Unreleased (3.x)
 
-Nothing is released yet. The first release of this branch will be `3.0.0.0`; for DXP 3.3 (Synergy 5.4, PHP 8.0+), where Drupal is proxy-only; same code as `4.x`.
+The first tagged release of this branch will be `3.0.0.0`; for DXP 3.3 (Synergy 5.4, PHP 8.0+), where Drupal is proxy-only; same code as `4.x`.
 
 - Updated: Drupal 12 supported (decision 11 widened on 2026-12-21): the core conflict moves to 13.0.
 - Added: In-process Drupal kernel, always inside the session switch and the state guard.
